@@ -1,0 +1,97 @@
+# ==========================================
+# DeployHub Professional .gitignore
+# ==========================================
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*~
+*.swp
+
+# IDEs and Editors
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Node / Frontend Build & Dependencies
+node_modules/
+/frontend/node_modules/
+dist/
+/frontend/dist/
+dist-ssr/
+/frontend/dist-ssr/
+*.local
+.npm/
+.eslintcache
+
+# Python Virtual Environments & Packages
+.venv/
+venv/
+ENV/
+env/
+/backend/.venv/
+/backend/venv/
+bin/
+lib/
+include/
+share/
+pyvenv.cfg
+pip-selfcheck.json
+
+# Python Caches & Compiled Files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Flask/Django Runtime Folders & Temporary Files
+/backend/deployments/
+/backend/logs/
+/backend/temp/
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+/backend/.env
+/backend/.env.local
+
+# Docker
+.dockerignore
+# Do not ignore docker-compose.yml or Dockerfiles!
+# But ignore local overrides or data if any
+docker-compose.override.yml
+
+# ==========================================
+# Local Databases & Database Backups
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Database backups
+*.bak
+*.backup
+*.dumpDEPLOYHUB_V2_MASTER_DOCUMENTATION.md

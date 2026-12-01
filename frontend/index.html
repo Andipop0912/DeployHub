@@ -1,0 +1,222 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeployHub | Cloud-Native PaaS</title>
+    <meta name="description" content="DeployHub — The enterprise orchestration engine for modern cloud-native architecture." />
+
+    <!-- Tailwind CDN (matching Stitch exactly) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts: Geist, Inter, JetBrains Mono, Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Geist:wght@400;600;700;800&family=JetBrains+Mono:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Config (Stitch Design System Tokens) -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#7df4ff",
+              "surface": "rgba(255, 255, 255, 0.03)",
+              "accent-cyan": "#00F0FF",
+              "inverse-surface": "#e1e2e9",
+              "on-background": "#e1e2e9",
+              "primary-fixed-dim": "#cabeff",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#1d2024",
+              "surface-tint": "#cabeff",
+              "surface-container-high": "#272a2f",
+              "primary": "#cabeff",
+              "on-secondary-fixed-variant": "#004f54",
+              "on-tertiary-container": "#ffffff",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "error-container": "#93000a",
+              "on-primary-fixed-variant": "#491ac6",
+              "secondary-container": "#00eefc",
+              "primary-container": "#7a5af8",
+              "background": "#02040A",
+              "inverse-on-surface": "#2e3035",
+              "surface-container-low": "#191c20",
+              "outline": "#938ea1",
+              "accent-purple": "#7A5AF8",
+              "on-surface-variant": "#cac4d7",
+              "surface-variant": "#32353a",
+              "on-tertiary-fixed": "#2f1500",
+              "surface-dim": "#111418",
+              "on-secondary-fixed": "#002022",
+              "on-primary": "#320099",
+              "on-secondary-container": "#00686f",
+              "border-glass": "rgba(255, 255, 255, 0.12)",
+              "surface-bright": "#37393e",
+              "on-secondary": "#00363a",
+              "surface-container-lowest": "#0b0e13",
+              "outline-variant": "#484555",
+              "on-primary-container": "#ffffff",
+              "on-surface": "#e1e2e9",
+              "tertiary-container": "#b46100",
+              "error": "#ffb4ab",
+              "secondary-fixed-dim": "#00dbe9",
+              "primary-fixed": "#e6deff",
+              "tertiary-fixed": "#ffdcc3",
+              "secondary": "#d3fbff",
+              "surface-container-highest": "#32353a",
+              "primary-glow": "rgba(122, 90, 248, 0.4)",
+              "on-tertiary": "#4d2600",
+              "surface-elevated": "rgba(255, 255, 255, 0.08)",
+              "on-error": "#690005",
+              "tertiary": "#ffb77d",
+              "inverse-primary": "#613ede",
+              "on-primary-fixed": "#1d0061"
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1rem",
+              "3xl": "1.5rem",
+              full: "9999px"
+            },
+            spacing: {
+              "stack-sm": "0.5rem",
+              "stack-md": "1.5rem",
+              "stack-lg": "4rem",
+              "container-max": "1440px",
+              "grid-margin": "4rem",
+              "gutter": "1.5rem"
+            },
+            fontFamily: {
+              "section-header": ["Geist"],
+              "mono-code": ["JetBrains Mono"],
+              "hero-lg-mobile": ["Geist"],
+              "hero-lg": ["Geist"],
+              "body-md": ["Inter"],
+              "label-caps": ["JetBrains Mono"],
+              "body-lg": ["Inter"]
+            },
+            fontSize: {
+              "section-header": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }],
+              "mono-code": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "hero-lg-mobile": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+              "hero-lg": ["72px", { lineHeight: "80px", letterSpacing: "-0.04em", fontWeight: "700" }],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.15em", fontWeight: "600" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Global Component Styles (from Stitch) -->
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(32px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .glass-card-hover:hover {
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 20px rgba(122, 90, 248, 0.15);
+        border-color: rgba(122, 90, 248, 0.4);
+        transform: translateY(-2px);
+      }
+      .glass-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #7A5AF8, transparent);
+        opacity: 0.6;
+      }
+
+      .glowing-button {
+        background: linear-gradient(135deg, #7A5AF8 0%, #491ac6 100%);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 0 0 0 rgba(122, 90, 248, 0);
+      }
+      .glowing-button:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px 2px rgba(122, 90, 248, 0.4);
+      }
+
+      .glow-button-primary {
+        background: linear-gradient(135deg, #7A5AF8 0%, #613ede 100%);
+        transition: all 0.2s ease;
+      }
+      .glow-button-primary:hover {
+        box-shadow: 0 0 15px rgba(122, 90, 248, 0.6);
+        transform: scale(1.02);
+      }
+
+      .input-focus-cyan:focus {
+        outline: none;
+        border-color: #00F0FF;
+        box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.2);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .pipeline-step {
+        width: 12px;
+        height: 4px;
+        border-radius: 2px;
+      }
+
+      .shader-container {
+        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+      }
+
+      @keyframes pulse-glow {
+        0%, 100% { opacity: 0.4; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.05); }
+      }
+
+      .bg-glow-effect {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(122, 90, 248, 0.15) 0%, transparent 70%);
+        filter: blur(60px);
+        z-index: -1;
+        animation: pulse-glow 8s infinite ease-in-out;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #02040A; }
+      ::-webkit-scrollbar-thumb { background: #1d2024; border-radius: 10px; }
+
+      /* Skeleton animation */
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .skeleton {
+        background: linear-gradient(90deg, #1d2024 25%, #272a2f 50%, #1d2024 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
